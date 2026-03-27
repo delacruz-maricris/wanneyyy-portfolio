@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maricris Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{ 
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif}
+
+body{background:linear-gradient(135deg,#0f172a,#020617);
+  color:#fff;
+  scroll-behavior:smooth;
+  overflow-x:hidden}
+
+header{position:fixed;
+  width:100%;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+  background:rgba(2,6,23,.8);
+  backdrop-filter:blur(10px);
+  z-index:1000}
+.logo{font-family:'Pacifico',cursive;
+font-size:22px;color:
+#38bdf8}
+
+nav a{margin:0 15px;
+  color:#fff;
+  text-decoration:none;
+  transition:.3s}
+
+nav a:hover{color:#38bdf8}
+
+.menu{display:none;
+  font-size:22px;
+  cursor:pointer}
+
+.sidebar{
+  position:fixed;
+  top:0;
+  left:-260px; /* IMPORTANT FIX */
+  width:260px;
+  height:100%;
+  padding:30px;
+  justify-content: center;
+
+  background:rgba(2,6,23,0.95);
+  backdrop-filter:blur(15px);
+
+  transition:0.4s ease;
+  z-index:2000;
+
+  box-shadow:0 0 30px rgba(56,189,248,0.3);
+}
+
+.sidebar.active{
+  left:0;
+}
+
+.sidebar a{
+  display:block;
+  margin:20px 0;
+  font-size:18px;
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.sidebar a:hover{
+  color:#38bdf8;
+  transform:translateX(8px);
+}
+
+/* OVERLAY */
+.overlay{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  opacity:0;
+  pointer-events:none;
+  transition:0.3s;
+  z-index:1500;
+}
+
+.overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+.cursive
+{
+  font-size: 30px;
+}
+
+section{padding:100px 30px}
+.typing{font-family:'Pacifico',cursive;color:#38bdf8; font-size: 50px;}
+@media(max-width:600px){
+  .typing{
+    font-size:28px;
+  }
+
+  .project-content h3{
+    font-size:50px;
+  }
+}
+
+.home{display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:50px;
+  flex-wrap:wrap}
+.home img{width:260px;
+  border-radius:20px;
+  box-shadow:0 0 20px #38bdf8}
+  .home img{
+  animation: float 4s ease-in-out infinite;
+  box-shadow: 0 0 30px #38bdf8;
+}
+
+/* floating animation */
+@keyframes float{
+  0%{transform: translateY(0);}
+  50%{transform: translateY(-15px);}
+  100%{transform: translateY(0);}
+}
+
+
+.home-text{max-width:450px}
+
+.icons i{margin:10px;
+  font-size:22px;
+  transition:.3s;
+  padding:12px;
+  border-radius:50%;
+  background:#1e293b;
+  color:#38bdf8}
+.icons i:hover{color:#fff;
+  background:#38bdf8;
+  transform:scale(1.2);
+  box-shadow:0 0 12px #38bdf8}
+
+.btn{margin-top:15px;
+  padding:10px 25px;
+  border:none;
+  background:#38bdf8;
+  color:#000;
+  border-radius:25px;
+  cursor:pointer;transition:.3s}
+.btn:hover{transform:translateY(-3px);
+  box-shadow:0 0 15px #38bdf8}
+
+/* ABOUT 2x2 FIX */
+.about-grid{display:grid;
+  grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+
+.card{background:rgba(255,255,255,0.05);padding:20px;border-radius:15px;border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(10px);opacity:0;transform:translateY(40px);transition:.4s}
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-8px);box-shadow:0 15px 40px rgba(56,189,248,.4)}
+
+/* spacing fix */
+.card ul{line-height:1.8}
+.card ul li{margin-bottom:6px}
+
+.timeline{border-left:2px solid #38bdf8;padding-left:20px}
+.timeline div{margin-bottom:20px;position:relative}
+.timeline div::before{content:'';position:absolute;left:-10px;top:5px;width:10px;height:10px;background:#38bdf8;border-radius:50%}
+.timeline div{padding-left:25px}
+.timeline div i{margin-right:8px;color:#38bdf8}
+
+.skill-list{list-style:none;padding-left:0;margin-top:8px}
+.skill-list li{
+  background:rgba(56,189,248,0.1);
+  border:1px solid rgba(56,189,248,0.3);
+  padding:8px 12px;
+  border-radius:10px;
+  margin-bottom:8px;
+  transition:.3s;
+}
+.skill-list li:hover{
+  background:#38bdf8;
+  color:#001018;
+  transform:translateX(5px);
+  box-shadow:0 0 10px #38bdf8;
+}
+
+@media(max-width:100px){nav{display:none}.menu{display:block}.home{flex-direction:column}}
+
+.modal{display:none;position:fixed;z-index:3000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.8);justify-content:center;align-items:center}
+.modal img{max-width:90%;max-height:90%;border-radius:10px}
+.modal.active{display:flex}
+.modal span{position:absolute;top:20px;right:30px;font-size:30px;cursor:pointer}
+.progress{margin:10px 0}
+.bar{background:#1e293b;height:8px;border-radius:10px}
+.fill{background:#38bdf8;height:8px;border-radius:10px;width:0;transition:1s}
+
+
+
+/* PROJECT GRID 3x3 RESPONSIVE */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:25px }
+@media(max-width:992px){.projects{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.projects{grid-template-columns:1fr}}
+
+.project{background:rgba(255,255,255,0.05);border-radius:15px;overflow:hidden;transition:.3s;opacity:0;transform:translateY(40px)}
+.project.show{opacity:1;transform:translateY(0)}
+.project:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 10px 30px rgba(56,189,248,.3)}
+
+.project-content{padding:15px;text-align:center }
+.project-content h3{font-family:'Pacifico',cursive;color:#38bdf8}
+
+.project-buttons{display:flex;justify-content:center;gap:12px;margin-top:15px}
+.project-buttons a{padding:10px 16px;border-radius:12px;text-decoration:none;color:#001018;font-weight:600;background:linear-gradient(135deg,#38bdf8,#0ea5e9);transition:.3s}
+.project-buttons a:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(56,189,248,.5)}
+
+.contact{text-align:center; font-size: 40px;}
+
+footer{text-align:center;padding:20px;background:#020617}
+
+@media(max-width:768px){nav{display:none}.menu{display:block}.home{flex-direction:column}}
+
+.modal{display:none;position:fixed;z-index:3000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.8);justify-content:center;align-items:center}
+.modal img{max-width:90%;max-height:90%;border-radius:10px}
+.modal.active{display:flex}
+.modal span{position:absolute;top:20px;right:30px;font-size:30px;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Maricris</div>
+<div class="menu" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="sidebar" id="sidebar">
+<a href="#home" onclick="closeMenu()">Home</a>
+<a href="#about" onclick="closeMenu()">About</a>
+<a href="#projects" onclick="closeMenu()">Projects</a>
+<a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<section id="home" class="home">
+<img src="image/hehe.jpg">
+<div class="home-text">
+<h2>I'm <span id="typing-text" class="typing"></span></h2>
+<p>I am Maricris C. Dela Cruz, an 18-year-old BSIT student. I am learning programming and enjoy creating simple websites and projects. My goal is to become a skilled programmer in the future.
+</p>
+<div class="icons">
+<a href="https://github.com/delacruz-maricris"><i class="fab fa-github"></i></a>
+<a href="https://www.facebook.com/share/1AvDF3CWXt/"><i class="fab fa-facebook"></i></a>
+<a href="https://www.instagram.com/cris_c.d?igsh=MTFoaW1wYjNzdnN0Mg=="><i class="fab fa-instagram"></i></a>
+</div>
+<a href="#about"><button class="btn">More About Me</button></a>
+</div>
+</section>
+
+<section id="about">
+<h2 class="typing">About Me</h2>
+<div class="about-grid">
+<div class="card">
+<ul>
+<li>Birthday: July 3, 2007</li>
+<li>Degree: BSIT</li>
+<li>Age: 18</li>
+<li>Email: dmaricris014@gmail.com</li>
+<li>Phone: 09637084033</li>
+</ul>
+</div>
+<div class="card">
+<h3 class="cursive">Programming Skills</h3>
+<div class="progress">Python<div class="bar"><div class="fill" style="width:46%"></div></div></div>
+<div class="progress">Java<div class="bar"><div class="fill" style="width:86%"></div></div></div>
+<div class="progress">HTML<div class="bar"><div class="fill" style="width:76%"></div></div></div>
+<div class="progress">CSS<div class="bar"><div class="fill" style="width:56%"></div></div></div>
+</div>
+<div class="card">
+<h3 class="cursive">Education Timeline</h3>
+<div class="timeline">
+<div><i class="fas fa-calendar"></i>2014-2019 Caluluan Elementary School (CES)</div>
+<div><i class="fas fa-calendar"></i>2019-2025 Caluluan National High School (CNHS)</div>
+<div><i class="fas fa-calendar"></i>2025-2026 Pampanga State Agricultural University (PSAU)</div>
+</div>
+  
+</div>
+<div class="card">
+<h3 class="cursive">Skills</h3>
+<p><strong>Hardware Skills:</strong></p>
+<ul class="skill-list">
+<li>💻 Computer Assembly</li>
+<li>🛠 Basic Troubleshooting</li>
+<li>⚙️ Installation</li>
+</ul>
+<p><strong>Software Skills:</strong></p>
+<ul class="skill-list">
+<li>📄 MS Word</li>
+<li>📊 MS Excel</li>
+<li>💻 Programming</li>
+</ul>
+</di
+</div>
+</section>
+
+<section id="projects">
+<h2 class="typing">Projects</h2>
+<div class="projects">
+
+<!-- 6 PROJECTS -->
+<div class="project"><div class="project-content">
+  <h3>Resume</h3>
+  <p>A simple resume website created using basic HTML structure. 
+  This project focuses on organizing personal information and presenting it in a clean and readable layout.</p>
+  <div class="project-buttons">
+  <a onclick="openModal('image/p1-output.jpg');return false;">Output</a>
+  <a onclick="openModal('image/p1-code.png');return false;">Code</a>
+  <a href="https://github.com/MaricrisDelacruz/WS101/blob/main/Resume/Resume.html" target="_blank">Live</a></div></div>
+</div>
+<div class="project"><div class="project-content">
+  <h3>List Exercise 2</h3>
+  <p>This project demonstrates the use of ordered and unordered lists in HTML. 
+  It helped me understand proper list structure and how to display grouped information clearly.</p>
+  <div class="project-buttons">
+    <a onclick="openModal('image/p2-output.png');return false;">Output</a>
+    <a onclick="openModal('image/p2-code.png');return false;">Code</a>
+    <a href="https://github.com/MaricrisDelacruz/WS101/blob/main/Exer2List.html" target="_blank">Live</a></div></div> 
+</div>
+<div class="project"><div class="project-content">
+  <h3>Image Map</h3>
+  <p>An interactive image map project where specific areas of an image are clickable. 
+  This helped me learn how to create user interaction using HTML map elements.</p>
+  <div class="project-buttons">
+    <a onclick="openModal('image/p3-output.png');return false;">Output</a>
+    <a onclick="openModal('image/p3-code.png');return false;">Code</a>
+    <a href="https://github.com/MaricrisDelacruz/WS101/blob/main/Image_Map/img_map.html" target="_blank">Live</a></div></div>
+</div>
+<div class="project"><div class="project-content">
+  <h3>Table Layout</h3>
+  <p>A project focused on building structured table layouts using HTML. 
+   It improved my understanding of rows, columns, and organizing data in a grid format.</p>
+  <div class="project-buttons">
+  <a onclick="openModal('image/p4-output.png');return false;">Output</a>
+  <a onclick="openModal('image/p4-code.png');return false;">Code</a>
+  <a href="https://github.com/MaricrisDelacruz/WS101/blob/main/lab_exercise_3.html" target="_blank">Live</a></div></div>
+</div>
+<div class="project"><div class="project-content">
+  <h3>Styled Resume</h3>
+  <p>An enhanced version of my resume project using CSS for styling. 
+   This project helped me learn how to apply colors, spacing, and layout design for a more professional look.</p>
+  <div class="project-buttons">
+    <a onclick="openModal('image/p5-output.jpg');return false;">Output</a>
+    <a onclick="openModal('image/p5-code.png');return false;">Code</a>
+    <a href="https://github.com/MaricrisDelacruz/WS101/blob/main/CSS%20in%20Resume/index.html" target="_blank">Live</a></div></div>
+</div>
+<div class="project"><div class="project-content">
+  <h3>Lab Task 6</h3>
+  <p>A practice project combining HTML and CSS to create a structured and styled webpage. 
+   It strengthened my skills in layout design, positioning, and overall page presentation.</p>
+  <div class="project-buttons">
+    <a onclick="openModal('image/p6-output.jpg');return false;">Output</a>
+    <a onclick="openModal('image/p6-code.png');return false;">Code</a>
+<a href="https://github.com/MaricrisDelacruz/WS101/blob/main/misterm%20task6/LabTask6-1.html" target="_blank">Live</a></div></div></div>
+
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2 class="typing">Contact</h2>
+<div class="icons">
+<a href="mailto:dmaricris014@gmail.com"><i class="fas fa-envelope"></i></a>
+<a href="tel:09637084033"><i class="fas fa-phone"></i></a>
+<a href="https://github.com/delacruz-maricris"><i class="fab fa-github"></i></a>
+ 
+</div>
+</section>
+
+<footer><p>© 2026 Maricris Portfolio</p></footer>
+
+<script>
+function toggleMenu(){document.getElementById('sidebar').classList.toggle('active');document.getElementById('overlay').classList.toggle('active');}
+function closeMenu(){document.getElementById('sidebar').classList.remove('active');document.getElementById('overlay').classList.remove('active');}
+
+function typeEffect(el,text,speed=100){let i=0;function t(){if(i<text.length){el.innerHTML+=text.charAt(i);i++;setTimeout(t,speed)}}t()}
+window.onload=()=>{typeEffect(document.getElementById('typing-text'),'Maricris Delacruz')}
+
+const observer=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')})})
+document.querySelectorAll('.card,.project').forEach(el=>observer.observe(el))
+
+window.addEventListener('scroll',()=>{document.querySelectorAll('.fill').forEach(bar=>{bar.style.width=bar.getAttribute('style').replace('width:','')})})
+
+function openModal(src){document.getElementById('modal-img').src=src;document.getElementById('modal').classList.add('active')}
+function closeModal(){document.getElementById('modal').classList.remove('active')}
+</script>
+
+<div id="modal" class="modal"><span onclick="closeModal()">&times;</span><img id="modal-img"></div>
+
+</body>
+</html>
